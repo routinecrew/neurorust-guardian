@@ -15,8 +15,6 @@
 // ed25519-dalek = "2"
 
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::Arc;
-use std::path::PathBuf;
 
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
@@ -69,15 +67,12 @@ impl SecureBytes {
 
     /// 원본 데이터를 0으로 덮어쓰고 접근을 차단한다.
     /// 비식별화 완료 후 즉시 호출해야 한다.
-    pub fn purge(&self) {
+    ///
+    /// `&mut self`를 요구하므로 다른 참조(`view()` 등)가 존재할 때는
+    /// 호출할 수 없다. 이로써 TOCTOU race condition을 컴파일 타임에 방지한다.
+    pub fn purge(&mut self) {
         if !self.purged.swap(true, Ordering::AcqRel) {
-            // SAFETY: 단일 소유자(Box)이므로 안전하게 zeroize 가능.
-            // purged 플래그로 이후 접근을 차단하므로 data race 없음.
-            unsafe {
-                let ptr = self.inner.as_ptr() as *mut u8;
-                core::ptr::write_bytes(ptr, 0, self.inner.len());
-            }
-            std::sync::atomic::fence(Ordering::SeqCst);
+            self.inner.fill(0);
         }
     }
 }
@@ -87,11 +82,6 @@ impl Drop for SecureBytes {
         self.purge();
     }
 }
-
-// SecureBytes는 Send + Sync를 수동 구현 (AtomicBool로 동기화)
-// SAFETY: inner는 Box 소유이고, purged는 AtomicBool이므로 thread-safe.
-unsafe impl Send for SecureBytes {}
-unsafe impl Sync for SecureBytes {}
 
 // ============================================================
 // 2. RgbFrame — 디코딩된 RGB 프레임

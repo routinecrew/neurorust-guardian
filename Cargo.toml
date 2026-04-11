@@ -9,6 +9,7 @@ license = "MIT OR Apache-2.0"
 default = ["cpu", "signing", "audit"]
 # 추론 백엔드
 cpu = []
+ort = ["guardian-detector/ort"]
 cuda = ["guardian-detector/cuda"]
 tensorrt = ["guardian-detector/tensorrt"]
 ncnn = ["guardian-detector/ncnn"]
@@ -45,6 +46,13 @@ tokio = { workspace = true }
 anyhow = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
+serde_json = { workspace = true }
+ed25519-dalek = { workspace = true }
+hex = { workspace = true }
+async-trait = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
 
 [workspace]
 members = [
@@ -59,6 +67,7 @@ members = [
     "crates/guardian-ota",
     "crates/guardian-output",
     "crates/guardian-api",
+    "crates/guardian-audio",
 ]
 resolver = "2"
 
@@ -83,3 +92,4 @@ image = "0.25"
 ed25519-dalek = { version = "2", features = ["rand_core"] }
 sha2 = "0.10"
 rand = "0.8"
+hex = "0.4"

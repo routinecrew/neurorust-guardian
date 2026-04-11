@@ -7,7 +7,6 @@
 
 use crate::contracts::*;
 use async_trait::async_trait;
-use std::sync::Arc;
 
 // ============================================================
 // MockInferenceBackend — Detector 없이 테스트
