@@ -1,11 +1,13 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
-  <img src="https://img.shields.io/badge/License-MIT%2FApache--2.0-blue?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/License-FSL--1.1--ALv2-orange?style=for-the-badge" alt="License">
   <img src="https://img.shields.io/badge/Platform-Edge%20%7C%20RPi%20%7C%20Jetson%20%7C%20x86-green?style=for-the-badge" alt="Platform">
   <img src="https://img.shields.io/badge/GDPR-Compliant-purple?style=for-the-badge" alt="GDPR">
 </p>
 
-<h1 align="center">Rust-Guardian</h1>
+<h1 align="center">NeuroRust Guardian</h1>
+
+<p align="center">Formerly Rust-Guardian · part of the <b>NeuroRust</b> family by RoutineCrew</p>
 
 <p align="center">
   <strong>Edge Privacy Filter with Cryptographic Integrity Proof</strong>
@@ -60,7 +62,7 @@ Open Source          ✅           ❌             ✅
 
 1. **Cryptographic Signature Chaining** — Every anonymized frame is signed with Ed25519. Frames are hash-chained like a blockchain. Tampering with a single frame breaks the entire chain. _You can prove in court that the footage was properly anonymized._
 
-2. **Wasm Dynamic Policy Engine** — Deploy new privacy policies without restarting. Hot-swap signed Wasm modules that define _what_ to anonymize, _how_ aggressively, and _when_ to escalate. Sandboxed by wasmtime.
+2. **Wasm Dynamic Policy Engine** _(planned — runtime not yet implemented)_ — Deploy new privacy policies without restarting. Hot-swap signed Wasm modules that define _what_ to anonymize, _how_ aggressively, and _when_ to escalate. Sandboxed by wasmtime.
 
 3. **SecureBytes Memory Protection** — Original frames are zeroized immediately after anonymization. Not "eventually garbage collected" — cryptographically zeroed with a compiler fence. Memory forensics cannot recover the original.
 
@@ -70,7 +72,7 @@ Open Source          ✅           ❌             ✅
 
 ```bash
 # Install (from source)
-git clone https://github.com/routinecrew/Rust-Guardian.git
+git clone https://github.com/routinecrew/neurorust-guardian.git
 cd Rust-Guardian
 cargo build --release
 
@@ -153,7 +155,7 @@ docker run --device /dev/video0 routinecrew/rust-guardian:rpi4 stream /dev/video
 
 - **Sentry Mode** — Adaptive FPS: high during detections, low when idle (saves power on battery-operated devices)
 - **Thermal Throttling** — Auto-reduces FPS when CPU temperature exceeds thresholds (critical for RPi4)
-- **Wasm Policy Engine** — Hot-swap privacy policies without restart. Sandboxed, signed, capability-limited.
+- **Wasm Policy Engine** _(planned)_ — Hot-swap privacy policies without restart. Sandboxed, signed, capability-limited.
 - **OTA Updates** — Remotely update models, policies, and binaries with signature verification and automatic rollback
 
 ### Hardware Support
@@ -309,7 +311,13 @@ cargo test -p guardian-signer
 
 ## License
 
-Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE) at your option.
+[Functional Source License 1.1, Apache 2.0 Future License (FSL-1.1-ALv2)](LICENSE.md)
+
+- You may use, copy, modify and redistribute this software for any purpose **other than a Competing Use** — internal use, non-commercial education and research, and professional services to licensees are all permitted.
+- A **Competing Use** is making the software available to others in a commercial product or service that substitutes for it or offers substantially similar functionality.
+- Each version automatically becomes available under the Apache License 2.0 two years after it is released.
+- Code published before this license change remains under the license it was published with.
+- For commercial licensing, contact RoutineCrew.
 
 Enterprise features (Wasm policy engine, fleet OTA, synthetic masking) are available under a commercial license. Contact us for details.
 

@@ -1,9 +1,9 @@
 [package]
-name = "rust-guardian"
+name = "neurorust-guardian"
 version = "0.1.0"
 edition = "2021"
 description = "Edge Privacy Filter + Intelligent Agent Architecture in Rust"
-license = "MIT OR Apache-2.0"
+license = "FSL-1.1-ALv2"
 
 [features]
 default = ["cpu", "signing", "audit"]

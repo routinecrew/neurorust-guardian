@@ -1665,6 +1665,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "neurorust-guardian"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "ed25519-dalek",
+ "guardian-agent",
+ "guardian-api",
+ "guardian-audio",
+ "guardian-audit",
+ "guardian-capture",
+ "guardian-core",
+ "guardian-detector",
+ "guardian-masker",
+ "guardian-ota",
+ "guardian-output",
+ "guardian-signer",
+ "guardian-thermal",
+ "hex",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "new_debug_unreachable"
 version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2299,33 +2326,6 @@ dependencies = [
  "libc",
  "untrusted",
  "windows-sys 0.52.0",
-]
-
-[[package]]
-name = "rust-guardian"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "ed25519-dalek",
- "guardian-agent",
- "guardian-api",
- "guardian-audio",
- "guardian-audit",
- "guardian-capture",
- "guardian-core",
- "guardian-detector",
- "guardian-masker",
- "guardian-ota",
- "guardian-output",
- "guardian-signer",
- "guardian-thermal",
- "hex",
- "serde_json",
- "tempfile",
- "tokio",
- "tracing",
- "tracing-subscriber",
 ]
 
 [[package]]
