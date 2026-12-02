@@ -317,7 +317,7 @@ cargo test -p guardian-signer
 - A **Competing Use** is making the software available to others in a commercial product or service that substitutes for it or offers substantially similar functionality.
 - Each version automatically becomes available under the Apache License 2.0 two years after it is released.
 - Code published before this license change remains under the license it was published with.
-- For commercial licensing, contact RoutineCrew.
+- Licensor: RoutineCrew Co., Ltd. (루틴크루 주식회사). For commercial licensing, contact hello@routinecrew.com.
 
 Enterprise features (Wasm policy engine, fleet OTA, synthetic masking) are available under a commercial license. Contact us for details.
 
